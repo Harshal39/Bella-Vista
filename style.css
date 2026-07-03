@@ -311,6 +311,10 @@ body{
     box-shadow: var(--shadow);
 }
 
+small{
+    color:red;
+}
+
 @media(max-width:768px){
     .hero-content h2{
         font-size: 2.5rem;
