@@ -21,6 +21,8 @@ const dateError = document.getElementById('dateError');
 form.addEventListener("submit",(e) => {
     e.preventDefault();
 
+    let isValid = true;
+
     const nameValue = name.value.trim();
     const phoneValue = phone.value.trim();
     const dateValue = date.value;
@@ -35,17 +37,23 @@ form.addEventListener("submit",(e) => {
     //Name Authentication
     if(nameValue.length < 3){
     nameError.innerText = "Minimum 3 characters";
+    isValid = false;
     }
     
     //Phone Number Authentication
-    if(phoneValue.length !== 10){
+    if(!/^\d{10}$/.test(phoneValue)){
         phoneError.innerText = "Not Valid Number";
+        isValid = false;
     }
 
     //Date Authentication
     if (selectedDate < today) {
         dateError.innerText = "Past Dates not Allowed";
+        isValid = false;
 }
-    console.log("button clicked");
+    if(isValid){
+         alert("Reservation Submitted Successfully!");
+         form.reset();
+    }
 });
 
